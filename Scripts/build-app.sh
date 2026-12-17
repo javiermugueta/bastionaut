@@ -25,7 +25,7 @@ local_signing=0
 [[ -z "${SIGN_IDENTITY:-}" ]] && local_signing=1
 sign_identity="${SIGN_IDENTITY:-${default_identity:--}}"
 bundle_id="${BUNDLE_ID:-com.javiermugueta.ocibastion}"
-version="${VERSION:-1.0}"
+version="${VERSION:-1.1}"
 build_number="${BUILD_NUMBER:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 edition="${EDITION:-developer-id}"
 

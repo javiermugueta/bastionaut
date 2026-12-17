@@ -26,7 +26,7 @@ installer_identity="${INSTALLER_SIGN_IDENTITY:-$(find_identity | grep -E '^(Mac 
 [[ -f .appstore.env ]] && source .appstore.env
 key_id="${ASC_KEY_ID:?Define ASC_KEY_ID (o créalo en .appstore.env)}"
 issuer_id="${ASC_ISSUER_ID:?Define ASC_ISSUER_ID (o créalo en .appstore.env)}"
-version="${VERSION:-1.0}"
+version="${VERSION:-1.1}"
 
 EDITION=appstore CONFIGURATION=release SIGN_IDENTITY="$app_identity" VERSION="$version" ./Scripts/build-app.sh
 
