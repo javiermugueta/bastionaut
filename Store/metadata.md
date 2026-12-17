@@ -103,6 +103,7 @@ ssh,túnel,bastion,cloud,socks5,reenvío,puerto,devops,sysadmin,servidor,termina
 ```
 • Los controles (Nueva conexión, Importar/Exportar, Ajustes) vuelven a habilitarse solos al desconectar, sin tener que reabrir la ventana.
 • Ahora puedes crear una conexión nueva y exportar aunque tengas un túnel conectado, sin cortarlo.
+• La tarjeta ya no se queda en rojo cuando un destino falló pero otro está conectado: cada servidor muestra su propio estado.
 • Pequeñas mejoras de estabilidad.
 ```
 
@@ -174,6 +175,7 @@ ssh,tunnel,bastion,cloud,socks5,port forwarding,devops,sysadmin,server,terminal,
 ```
 • Controls (New connection, Import/Export, Settings) re-enable themselves after you disconnect, with no need to reopen the window.
 • You can now create a new connection and export even while a tunnel is connected, without dropping it.
+• The status card no longer stays red when one destination failed but another is connected: each server shows its own state.
 • Small stability improvements.
 ```
 
