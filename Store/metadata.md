@@ -1,6 +1,6 @@
 # Bastionaut — ficha de la Mac App Store
 
-Textos listos para copiar en App Store Connect (app id 6826269991, bundle `com.javiermugueta.ocibastion`).
+**Versión: 1.0** · Textos listos para copiar en App Store Connect (app id 6826269991, bundle `com.javiermugueta.ocibastion`).
 Idioma principal de la ficha: **Inglés (EE. UU.)**; añadir **Español (España)** como segunda localización.
 
 Límites de Apple: nombre y subtítulo 30 caracteres, texto promocional 170, descripción 4000,
@@ -99,9 +99,11 @@ Oracle y OCI son marcas registradas de Oracle Corporation. Bastionaut es una app
 ssh,túnel,bastion,cloud,socks5,reenvío,puerto,devops,sysadmin,servidor,terminal,sesión,proxy
 ```
 
-**Novedades de esta versión** (no se pide en la primera versión; para la siguiente)
+**Novedades de esta versión** (si 1.0 es la primera build en revisión, Apple no lo pide; úsalo para futuras actualizaciones)
 ```
-Primera versión de Bastionaut. 🚀
+Primera versión pública de Bastionaut. 🚀
+
+Esta versión incluye: terminal SSH integrado, túneles SOCKS5 y de reenvío de puerto que se renuevan y reconectan solos, asistente guiado, modo demostración, ayuda integrada en español e inglés, y varias conexiones con su propio emoji.
 ```
 
 ---
@@ -168,9 +170,11 @@ Oracle and OCI are registered trademarks of Oracle Corporation. Bastionaut is an
 ssh,tunnel,bastion,cloud,socks5,port forwarding,devops,sysadmin,server,terminal,session,proxy
 ```
 
-**What's New** (not required for the first version)
+**What's New** (if 1.0 is the first build in review, Apple doesn't ask for it; use it for future updates)
 ```
-First release of Bastionaut. 🚀
+First public release of Bastionaut. 🚀
+
+This version includes: a built-in SSH terminal, SOCKS5 and port-forwarding tunnels that renew and reconnect on their own, a guided assistant, a demo mode, built-in help in English and Spanish, and multiple connections each with its own emoji.
 ```
 
 ---

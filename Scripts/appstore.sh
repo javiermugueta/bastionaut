@@ -10,7 +10,7 @@
 #
 # Variables:
 #   PROVISIONING_PROFILE  ruta al .provisionprofile (obligatoria)
-#   VERSION               versión visible (por defecto 0.2.0); BUILD_NUMBER debe crecer en cada subida
+#   VERSION               versión visible (por defecto 1.0); BUILD_NUMBER debe crecer en cada subida
 #   ASC_KEY_ID / ASC_ISSUER_ID  clave de API de App Store Connect (la .p8 en ~/.private_keys/AuthKey_<ID>.p8).
 #                         Se pueden dejar en .appstore.env (no se sube a Git):  ASC_KEY_ID=…  ASC_ISSUER_ID=…
 #   UPLOAD=0              solo compilar, empaquetar y validar
@@ -26,7 +26,7 @@ installer_identity="${INSTALLER_SIGN_IDENTITY:-$(find_identity | grep -E '^(Mac 
 [[ -f .appstore.env ]] && source .appstore.env
 key_id="${ASC_KEY_ID:?Define ASC_KEY_ID (o créalo en .appstore.env)}"
 issuer_id="${ASC_ISSUER_ID:?Define ASC_ISSUER_ID (o créalo en .appstore.env)}"
-version="${VERSION:-0.2.0}"
+version="${VERSION:-1.0}"
 
 EDITION=appstore CONFIGURATION=release SIGN_IDENTITY="$app_identity" VERSION="$version" ./Scripts/build-app.sh
 

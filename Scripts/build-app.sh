@@ -9,7 +9,7 @@
 #                  tras cada compilación); si no, firma ad hoc ("-").
 #                  p. ej. "Developer ID Application: Nombre (TEAMID)"
 #   BUNDLE_ID      identificador del bundle (por defecto: com.javiermugueta.ocibastion)
-#   VERSION        CFBundleShortVersionString (por defecto: 0.1.0)
+#   VERSION        CFBundleShortVersionString (por defecto: 1.0)
 #   BUILD_NUMBER   CFBundleVersion (por defecto: número de commits de git)
 #   EDITION        developer-id (por defecto) | appstore. La app es la misma y siempre va en sandbox;
 #                  solo cambian la firma y, en la App Store, el perfil de aprovisionamiento.
@@ -25,7 +25,7 @@ local_signing=0
 [[ -z "${SIGN_IDENTITY:-}" ]] && local_signing=1
 sign_identity="${SIGN_IDENTITY:-${default_identity:--}}"
 bundle_id="${BUNDLE_ID:-com.javiermugueta.ocibastion}"
-version="${VERSION:-0.1.0}"
+version="${VERSION:-1.0}"
 build_number="${BUILD_NUMBER:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 edition="${EDITION:-developer-id}"
 
