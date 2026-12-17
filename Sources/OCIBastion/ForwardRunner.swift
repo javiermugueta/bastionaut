@@ -45,7 +45,11 @@ final class ForwardRunner {
     @ObservationIgnored private let preferredPort: Int?
     /// El puerto local lo eligió el usuario: no se cambia por otro libre.
     @ObservationIgnored private let fixedPort: Bool
-    @ObservationIgnored private var task: Task<Void, Never>?
+    // NO es @ObservationIgnored: `isActive`/`isRunning` dependen de `task`, y la UI
+    // (botones .disabled(isRunning)) debe redibujarse cuando la tarea termina y se
+    // pone a nil. Si se ignora la observación, al desconectar los controles se quedan
+    // deshabilitados hasta reiniciar la app.
+    private var task: Task<Void, Never>?
     @ObservationIgnored private var process: Process?
     @ObservationIgnored private var record: OwnedTunnelRecord?
 
@@ -65,7 +69,8 @@ final class ForwardRunner {
     func isReusable(for target: SessionTarget, fixedLocalPort: Int?) -> Bool {
         isActive && self.target == target && (fixedLocalPort == nil || localPort == fixedLocalPort)
     }
-    @ObservationIgnored private var showcaseActive = false
+    // Tampoco se ignora: alimenta `isActive` en modo demo (igual que `task`).
+    private var showcaseActive = false
 
     func applyShowcase(state: TunnelState, localPort: Int?, expiresAt: Date?, command: String?) {
         self.state = state

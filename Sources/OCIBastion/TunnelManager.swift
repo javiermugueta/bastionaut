@@ -342,12 +342,20 @@ final class TunnelManager {
             guard !savedConnections.contains(where: { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame }) else {
                 throw BastionError.message(String(localized: "Ya existe una conexión llamada «\(name)»."))
             }
-            guard !isRunning else { throw BastionError.message(String(localized: "Desconecta antes de cambiar de conexión.")) }
             let record = SavedConnection(id: UUID(), name: name, snapshot: ConnectionSnapshot(settings: draft), emoji: emoji)
             settings.savedConnections = savedConnections + [record]
+            settings.hasCompletedOnboarding = true
+            if isRunning {
+                // Hay un túnel vivo: solo añadimos la conexión a la lista; NO cambiamos
+                // la conexión activa ni su configuración, para no desincronizar los runners.
+                // Se podrá abrir en cuanto se desconecte.
+                contextCache = nil
+                save()
+                self.record(String(localized: "✨ Conexión «\(name)» creada. Ábrela cuando desconectes."))
+                return true
+            }
             record.snapshot.apply(to: &settings)
             settings.selectedSavedConnectionID = record.id
-            settings.hasCompletedOnboarding = true
             contextCache = nil
             save()
             self.record(String(localized: "✨ Conexión «\(name)» creada"))

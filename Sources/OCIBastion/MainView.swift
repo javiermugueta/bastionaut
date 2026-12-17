@@ -120,17 +120,21 @@ struct MainView: View {
                     Label("Nueva conexión", systemImage: "sparkles").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(FunButtonStyle())
-                .disabled(manager.isRunning && !manager.isDemo)
+                // Se permite crear una conexión nueva aunque haya un túnel vivo: la nueva
+                // se añade a la lista sin tocar la conexión activa (ver addConnection).
                 Menu {
+                    // Importar sí reescribe la configuración → sigue exigiendo desconectar.
                     Button("Importar…") { importConfiguration() }
+                        .disabled(manager.isRunning || manager.isDemo)
                     Divider()
+                    // Exportar es solo lectura → permitido aunque haya un túnel conectado.
                     Button("Exportar todo…") { export(.all) }
                     Button("Exportar esta conexión…") { export(.active) }
                 } label: {
                     Label("Importar / Exportar", systemImage: "shippingbox")
                 }
                 .menuStyle(.borderlessButton)
-                .disabled(manager.isRunning || manager.isDemo)
+                .disabled(manager.isDemo)
             }
             .padding(12)
         }
