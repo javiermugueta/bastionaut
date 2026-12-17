@@ -242,10 +242,16 @@ final class TunnelManager {
     var overallState: TunnelState {
         if settings.effectiveSessionMode == .socks || socksRunner != nil { return socksRunner?.state ?? .idle }
         let states = portRunners.values.map(\.state)
-        if let attention = states.first(where: { if case .needsAttention = $0 { return true }; return false }) { return attention }
         if states.isEmpty || states.allSatisfy({ $0 == .idle }) { return .idle }
+        // Un destino conectado (o en progreso) manda sobre otro que falló: cada fila ya
+        // muestra su propio estado, así que el estado GLOBAL solo marca «necesita atención»
+        // cuando NINGÚN destino está conectado ni conectándose. Evita que un destino que no
+        // estás usando (p. ej. uno que falló durante una caída de red) deje la tarjeta en
+        // rojo mientras otro funciona.
+        if states.contains(where: { $0.isConnected }) { return .connected }
         if let working = states.first(where: { if case .working = $0 { return true }; return false }) { return working }
         if let retrying = states.first(where: { if case .reconnecting = $0 { return true }; return false }) { return retrying }
+        if let attention = states.first(where: { if case .needsAttention = $0 { return true }; return false }) { return attention }
         return .connected
     }
 
